@@ -2,6 +2,11 @@
 
 from __future__ import annotations
 
+import subprocess
+import sys
+import time
+from pathlib import Path
+
 import os
 from typing import Any
 
@@ -11,7 +16,7 @@ import plotly.graph_objects as go
 import requests
 import streamlit as st
 
-DEFAULT_API_URL = os.environ.get("BANKING_API_URL", "http://127.0.0.1:8000")
+DEFAULT_API_URL = "http://127.0.0.1:8000"
 
 st.set_page_config(
     page_title="Bank Term Deposit ML Intelligence",
@@ -19,6 +24,65 @@ st.set_page_config(
     layout="wide",
     initial_sidebar_state="expanded",
 )
+
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+API_URL = "http://127.0.0.1:8000"
+
+
+@st.cache_resource
+def start_backend():
+    log_file = open("/tmp/backend.log", "a")
+
+    process = subprocess.Popen(
+        [
+            sys.executable,
+            "-m",
+            "uvicorn",
+            "backend.main:app",
+            "--host", "127.0.0.1",
+            "--port", "8000",
+        ],
+        cwd=PROJECT_ROOT,
+        stdout=log_file,
+        stderr=subprocess.STDOUT,
+    )
+
+    log_file.close()
+
+    session = requests.Session()
+    session.trust_env = False
+
+    for _ in range(60):
+        if process.poll() is not None:
+            raise RuntimeError("FastAPI stopped. Check /tmp/backend.log")
+
+        try:
+            response = session.get(
+                f"{API_URL}/health",
+                timeout=2
+            )
+
+            if response.status_code == 200:
+                return process
+
+        except requests.RequestException:
+            pass
+
+        time.sleep(1)
+
+    process.terminate()
+    raise RuntimeError("FastAPI startup timed out.")
+
+
+try:
+    backend_process = start_backend()
+except Exception as e:
+    st.error(f"Backend startup failed: {e}")
+
+    if Path("/tmp/backend.log").exists():
+        st.code(Path("/tmp/backend.log").read_text()[-5000:])
+
+    st.stop()
 
 # Custom Fintech UI styling
 st.markdown(
