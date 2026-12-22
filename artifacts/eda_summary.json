@@ -1,0 +1,331 @@
+{
+  "total_rows_raw": 32950,
+  "duplicates_removed": 8,
+  "total_rows_clean": 32942,
+  "num_features": 15,
+  "target_distribution": {
+    "no": 29230,
+    "yes": 3712,
+    "yes_rate_pct": 11.27
+  },
+  "unknown_counts": {
+    "job": 265,
+    "marital": 65,
+    "education": 1396,
+    "default": 6939,
+    "housing": 796,
+    "loan": 796,
+    "contact": 0,
+    "month": 0,
+    "day_of_week": 0,
+    "poutcome": 0
+  },
+  "numeric_summary": {
+    "age": {
+      "count": 32942.0,
+      "mean": 40.01,
+      "std": 10.4,
+      "min": 17.0,
+      "25%": 32.0,
+      "50%": 38.0,
+      "75%": 47.0,
+      "max": 98.0
+    },
+    "duration": {
+      "count": 32942.0,
+      "mean": 258.16,
+      "std": 259.0,
+      "min": 0.0,
+      "25%": 103.0,
+      "50%": 180.0,
+      "75%": 319.0,
+      "max": 4918.0
+    },
+    "campaign": {
+      "count": 32942.0,
+      "mean": 2.56,
+      "std": 2.75,
+      "min": 1.0,
+      "25%": 1.0,
+      "50%": 2.0,
+      "75%": 3.0,
+      "max": 56.0
+    },
+    "pdays": {
+      "count": 32942.0,
+      "mean": 962.04,
+      "std": 187.97,
+      "min": 0.0,
+      "25%": 999.0,
+      "50%": 999.0,
+      "75%": 999.0,
+      "max": 999.0
+    },
+    "previous": {
+      "count": 32942.0,
+      "mean": 0.17,
+      "std": 0.5,
+      "min": 0.0,
+      "25%": 0.0,
+      "50%": 0.0,
+      "75%": 0.0,
+      "max": 7.0
+    }
+  },
+  "conversion_by_job": [
+    {
+      "job": "student",
+      "count": 711,
+      "yes_rate_pct": 30.52
+    },
+    {
+      "job": "retired",
+      "count": 1364,
+      "yes_rate_pct": 25.51
+    },
+    {
+      "job": "unemployed",
+      "count": 798,
+      "yes_rate_pct": 14.54
+    },
+    {
+      "job": "admin.",
+      "count": 8312,
+      "yes_rate_pct": 12.87
+    },
+    {
+      "job": "unknown",
+      "count": 265,
+      "yes_rate_pct": 12.45
+    },
+    {
+      "job": "management",
+      "count": 2345,
+      "yes_rate_pct": 11.47
+    },
+    {
+      "job": "technician",
+      "count": 5398,
+      "yes_rate_pct": 10.84
+    },
+    {
+      "job": "self-employed",
+      "count": 1099,
+      "yes_rate_pct": 10.83
+    },
+    {
+      "job": "housemaid",
+      "count": 855,
+      "yes_rate_pct": 10.06
+    },
+    {
+      "job": "entrepreneur",
+      "count": 1160,
+      "yes_rate_pct": 8.62
+    },
+    {
+      "job": "services",
+      "count": 3195,
+      "yes_rate_pct": 7.95
+    },
+    {
+      "job": "blue-collar",
+      "count": 7440,
+      "yes_rate_pct": 6.92
+    }
+  ],
+  "conversion_by_education": [
+    {
+      "education": "illiterate",
+      "count": 16,
+      "yes_rate_pct": 18.75
+    },
+    {
+      "education": "unknown",
+      "count": 1396,
+      "yes_rate_pct": 14.83
+    },
+    {
+      "education": "university.degree",
+      "count": 9733,
+      "yes_rate_pct": 13.82
+    },
+    {
+      "education": "professional.course",
+      "count": 4191,
+      "yes_rate_pct": 11.29
+    },
+    {
+      "education": "high.school",
+      "count": 7594,
+      "yes_rate_pct": 10.73
+    },
+    {
+      "education": "basic.4y",
+      "count": 3322,
+      "yes_rate_pct": 10.36
+    },
+    {
+      "education": "basic.6y",
+      "count": 1864,
+      "yes_rate_pct": 8.37
+    },
+    {
+      "education": "basic.9y",
+      "count": 4826,
+      "yes_rate_pct": 7.65
+    }
+  ],
+  "conversion_by_month": [
+    {
+      "month": "apr",
+      "count": 2085,
+      "yes_rate_pct": 20.48
+    },
+    {
+      "month": "aug",
+      "count": 4946,
+      "yes_rate_pct": 10.74
+    },
+    {
+      "month": "dec",
+      "count": 143,
+      "yes_rate_pct": 50.35
+    },
+    {
+      "month": "jul",
+      "count": 5761,
+      "yes_rate_pct": 9.23
+    },
+    {
+      "month": "jun",
+      "count": 4247,
+      "yes_rate_pct": 10.38
+    },
+    {
+      "month": "mar",
+      "count": 436,
+      "yes_rate_pct": 49.77
+    },
+    {
+      "month": "may",
+      "count": 11009,
+      "yes_rate_pct": 6.35
+    },
+    {
+      "month": "nov",
+      "count": 3265,
+      "yes_rate_pct": 10.17
+    },
+    {
+      "month": "oct",
+      "count": 586,
+      "yes_rate_pct": 43.34
+    },
+    {
+      "month": "sep",
+      "count": 464,
+      "yes_rate_pct": 44.61
+    }
+  ],
+  "conversion_by_poutcome": [
+    {
+      "poutcome": "success",
+      "count": 1105,
+      "yes_rate_pct": 64.89
+    },
+    {
+      "poutcome": "failure",
+      "count": 3429,
+      "yes_rate_pct": 14.41
+    },
+    {
+      "poutcome": "nonexistent",
+      "count": 28408,
+      "yes_rate_pct": 8.8
+    }
+  ],
+  "correlation_with_target": {
+    "age": 0.0287,
+    "duration": 0.4007,
+    "campaign": -0.0655,
+    "pdays": -0.3255,
+    "previous": 0.2297,
+    "was_prev_contacted": 0.3255
+  },
+  "category_options": {
+    "job": [
+      "admin.",
+      "blue-collar",
+      "entrepreneur",
+      "housemaid",
+      "management",
+      "retired",
+      "self-employed",
+      "services",
+      "student",
+      "technician",
+      "unemployed",
+      "unknown"
+    ],
+    "marital": [
+      "divorced",
+      "married",
+      "single",
+      "unknown"
+    ],
+    "education": [
+      "basic.4y",
+      "basic.6y",
+      "basic.9y",
+      "high.school",
+      "illiterate",
+      "professional.course",
+      "university.degree",
+      "unknown"
+    ],
+    "default": [
+      "no",
+      "unknown",
+      "yes"
+    ],
+    "housing": [
+      "no",
+      "unknown",
+      "yes"
+    ],
+    "loan": [
+      "no",
+      "unknown",
+      "yes"
+    ],
+    "contact": [
+      "cellular",
+      "telephone"
+    ],
+    "month": [
+      "apr",
+      "aug",
+      "dec",
+      "jul",
+      "jun",
+      "mar",
+      "may",
+      "nov",
+      "oct",
+      "sep"
+    ],
+    "day_of_week": [
+      "fri",
+      "mon",
+      "thu",
+      "tue",
+      "wed"
+    ],
+    "poutcome": [
+      "failure",
+      "nonexistent",
+      "success"
+    ]
+  }
+}
